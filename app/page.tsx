@@ -310,7 +310,6 @@ export default function Home() {
     return (
         <main className="min-h-screen bg-slate-50 text-slate-900">
 
-            {/* MAIN APPLICATION */}
             <div id="app-shell">
                 <header className="border-b border-slate-200 bg-white">
                     <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
@@ -487,8 +486,8 @@ export default function Home() {
                                                 key={tab.id}
                                                 onClick={() => setActiveTab(tab.id)}
                                                 className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold transition ${active
-                                                        ? "bg-blue-600 text-white"
-                                                        : "text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                                                    ? "bg-blue-600 text-white"
+                                                    : "text-slate-500 hover:bg-slate-100 hover:text-slate-900"
                                                     }`}
                                             >
                                                 <Icon size={14} />
@@ -688,8 +687,8 @@ export default function Home() {
                                                                 {item.name}
                                                             </p>
                                                             <span className={`rounded-full px-2 py-1 text-[9px] font-bold uppercase ${item.source === "identified"
-                                                                    ? "bg-blue-50 text-blue-700"
-                                                                    : "bg-amber-50 text-amber-700"
+                                                                ? "bg-blue-50 text-blue-700"
+                                                                : "bg-amber-50 text-amber-700"
                                                                 }`}>
                                                                 {item.source === "identified" ? "From request" : "Suggested"}
                                                             </span>
@@ -833,7 +832,6 @@ export default function Home() {
                 </div>
             </div>
 
-            {/* ALWAYS-AVAILABLE PRINT REPORT */}
             {generated && (
                 <div id="print-report">
                     <div className="print-header">
@@ -875,31 +873,25 @@ export default function Home() {
 
                     html,
                     body {
-                        background: #ffffff !important;
-                        color: #0f172a !important;
                         margin: 0 !important;
                         padding: 0 !important;
                         height: auto !important;
                         overflow: visible !important;
+                        background: #ffffff !important;
+                        color: #0f172a !important;
                         -webkit-print-color-adjust: exact;
                         print-color-adjust: exact;
                     }
 
-                    body * {
-                        visibility: hidden !important;
-                    }
-
-                    #print-report,
-                    #print-report * {
-                        visibility: visible !important;
+                    #app-shell {
+                        display: none !important;
                     }
 
                     #print-report {
                         display: block !important;
-                        position: absolute !important;
-                        left: 0 !important;
-                        top: 0 !important;
+                        position: static !important;
                         width: 100% !important;
+                        height: auto !important;
                         margin: 0 !important;
                         padding: 0 !important;
                         background: #ffffff !important;
